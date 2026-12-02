@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent relation investisseurs · démo</title>
+  <meta name="description" content="Démo portfolio : chatbot relation investisseurs mis en production, rejoué sur une plateforme fictive avec ses coulisses visibles (workflow, connaissance, CRM, journal)." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><path d='M9 11h14v9H15l-5 4v-4H9z' fill='%23c9a14a'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-view="split" data-mode="email">
+
+  <!-- ===================== BARRE DE DÉMO ===================== -->
+  <header class="topbar">
+    <div class="tb-brand">
+      <span class="tb-logo" aria-hidden="true">✦</span>
+      <div>
+        <div class="tb-title">Agent relation investisseurs</div>
+        <div class="tb-sub">Cas réel en production · rejoué sur une plateforme et des données fictives</div>
+      </div>
+    </div>
+    <div class="tb-controls">
+      <div class="seg" role="group" aria-label="Mode d'identification">
+        <span class="seg-label">Identification</span>
+        <button class="seg-btn on" data-mode="email" title="Ce qui tourne en production : la plateforme tierce ne transmet pas l'identité, le bot demande l'email.">Email demandé <em>prod</em></button>
+        <button class="seg-btn" data-mode="auth" title="Ce qu'on ferait avec du code sur mesure : l'identité vient de la session connectée.">Session connectée <em>cible</em></button>
+      </div>
+      <div class="seg" role="group" aria-label="Vitesse d'animation">
+        <span class="seg-label">Vitesse</span>
+        <button class="seg-btn" data-speed="0.55">Lente</button>
+        <button class="seg-btn on" data-speed="1">Normale</button>
+        <button class="seg-btn" data-speed="3">Rapide</button>
+      </div>
+      <div class="tb-actions">
+        <button class="btn btn-gold" id="btn-scenarios" aria-haspopup="true" aria-expanded="false">Scénarios ▾</button>
+        <button class="btn" id="btn-reset" title="Nouvelle session : vide la conversation et la mémoire">Nouvelle session</button>
+        <div class="seg" role="group" aria-label="Vue">
+          <button class="seg-btn" data-view="client">Vue client</button>
+          <button class="seg-btn on" data-view="split">Coulisses</button>
+        </div>
+      </div>
+    </div>
+    <div class="scen-pop" id="scen-pop" hidden></div>
+  </header>
+
+  <main class="stage">
+    <!-- ===================== PLATEFORME FICTIVE ===================== -->
+    <section class="platform" aria-label="Plateforme fictive">
+      <div class="pf-tag">Plateforme fictive · éditeur tiers, zone de code ouverte pour le widget</div>
+      <div class="pf-scroll">
+        <nav class="pf-nav">
+          <div class="pf-logo">VAUCLAIR<span>PARTNERS</span></div>
+          <div class="pf-links"><a class="on">Opérations</a><a>Portefeuille</a><a>Documents</a><a>Ressources</a></div>
+          <div class="pf-user" id="pf-user"></div>
+        </nav>
+
+        <div class="pf-hero">
+          <div class="pf-kicker">Opérations du moment</div>
+          <h1>Investir aux côtés des sociétés technologiques qui n’ont pas encore rejoint la bourse.</h1>
+          <p>Quatre à six opérations par an, une société par véhicule, un expert dédié pour chaque membre.</p>
+        </div>
+
+        <div class="pf-ops">
+          <article class="pf-op">
+            <div class="pf-op-top"><span class="pf-badge open">Ouverte</span><span class="pf-sector">IA générative · Industrie</span></div>
+            <h3>Nimbus AI</h3>
+            <p>Plateforme d’IA générative pour la maintenance industrielle.</p>
+            <div class="pf-bar"><i style="width:68%"></i></div>
+            <div class="pf-op-meta"><span>68 % collectés</span><span>Clôture 15/12/2026</span></div>
+            <div class="pf-op-foot"><span>Ticket dès 10 000 €</span><a class="pf-cta">Voir l’opération</a></div>
+          </article>
+          <article class="pf-op dim">
+            <div class="pf-op-top"><span class="pf-badge soon">Bientôt</span><span class="pf-sector">Robotique</span></div>
+            <h3>Kestrel Robotics</h3>
+            <p class="pf-blur">Informations réservées aux membres avant l’ouverture officielle de l’opération.</p>
+            <div class="pf-bar"><i style="width:0%"></i></div>
+            <div class="pf-op-meta"><span>—</span><span>Ouverture prochaine</span></div>
+            <div class="pf-op-foot"><span>Ticket dès 10 000 €</span><a class="pf-cta ghost">Être prévenu</a></div>
+          </article>
+          <article class="pf-op dim">
+            <div class="pf-op-top"><span class="pf-badge closed">Clôturée</span><span class="pf-sector">Spatial</span></div>
+            <h3>Helio Orbital</h3>
+            <p>Lanceurs légers pour constellations de satellites.</p>
+            <div class="pf-bar"><i style="width:100%"></i></div>
+            <div class="pf-op-meta"><span>100 % collectés</span><span>Clôturée en 2025</span></div>
+            <div class="pf-op-foot"><span>Reporting semestriel</span><a class="pf-cta ghost">Consulter</a></div>
+          </article>
+        </div>
+
+        <div class="pf-journey">
+          <div class="pf-kicker">Votre parcours membre</div>
+          <ol>
+            <li><b>1</b><span>Compte</span></li>
+            <li><b>2</b><span>Vérification d’identité</span></li>
+            <li><b>3</b><span>Souscription</span></li>
+            <li><b>4</b><span>Suivi & reporting</span></li>
+          </ol>
+        </div>
+
+        <footer class="pf-foot">
+          Investir dans des sociétés non cotées comporte un risque de perte en capital et une liquidité réduite. Les performances passées ne préjugent pas des performances futures. <br />
+          © 2026 Vauclair Partners. Société et données entièrement fictives, créées pour cette démonstration.
+        </footer>
+      </div>
+
+      <!-- ===================== WIDGET ===================== -->
+      <div class="cw" id="cw">
+        <div class="cw-win" id="cw-win" role="dialog" aria-label="Assistant Vauclair" hidden>
+          <div class="cw-head">
+            <div>
+              <div class="cw-title">Assistant Vauclair</div>
+              <div class="cw-sub">Assistant IA · Disponible 24h/24</div>
+            </div>
+            <button class="cw-x" id="cw-close" aria-label="Fermer">✕</button>
+          </div>
+          <div class="cw-body" id="cw-body" aria-live="polite"></div>
+          <form class="cw-foot" id="cw-form" autocomplete="off">
+            <textarea id="cw-input" rows="1" placeholder="Écrivez votre message…" aria-label="Votre message"></textarea>
+            <button class="cw-send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z" fill="currentColor"/></svg></button>
+          </form>
+        </div>
+        <button class="cw-toggle" id="cw-toggle" aria-label="Ouvrir l'assistant">
+          <svg class="ic-open" viewBox="0 0 24 24" width="26" height="26"><path d="M4 5h16v10H9l-5 4z" fill="currentColor"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== COULISSES ===================== -->
+    <section class="backstage" aria-label="Coulisses de l'agent">
+      <div class="sess" id="sess"></div>
+      <nav class="tabs" role="tablist">
+        <button class="tab on" data-tab="cas" role="tab">Le cas</button>
+        <button class="tab" data-tab="wf" role="tab">Workflow <i class="dot" hidden></i></button>
+        <button class="tab" data-tab="kb" role="tab">Connaissance <i class="dot" hidden></i></button>
+        <button class="tab" data-tab="crm" role="tab">CRM <i class="dot" hidden></i></button>
+        <button class="tab" data-tab="out" role="tab">Journal & sorties <i class="dot" hidden></i></button>
+        <button class="tab" data-tab="res" role="tab">Résultats</button>
+      </nav>
+      <div class="panels">
+        <div class="panel on" data-panel="cas" id="p-cas"></div>
+        <div class="panel" data-panel="wf" id="p-wf">
+          <div class="wf-wrap">
+            <div class="wf-head">
+              <div><b>Workflow de l’agent</b> <span class="muted">reproduit fidèlement l’orchestration en production (n8n), simplifiée</span></div>
+              <div class="wf-legend"><span class="lg run">en cours</span><span class="lg done">exécuté</span><span class="lg skip">non emprunté</span></div>
+            </div>
+            <div class="wf-canvas" id="wf-canvas"></div>
+          </div>
+          <div class="wf-bottom">
+            <div class="card trace-card">
+              <div class="card-h"><b id="trace-title">Exécution</b><span class="muted" id="trace-meta">en attente d’un message</span></div>
+              <ol class="trace" id="trace"><li class="trace-empty">Ouvrez la bulle en bas à droite de la plateforme et envoyez un message : chaque étape s’affiche ici.</li></ol>
+            </div>
+            <div class="card ctx-card">
+              <div class="card-h"><b>Contexte mobilisé</b><span class="muted" id="ctx-intent">—</span></div>
+              <div id="ctx" class="ctx"><p class="muted">Les règles et les entrées de connaissance utilisées pour la réponse apparaîtront ici.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel" data-panel="kb" id="p-kb">
+          <div class="kb-layout">
+            <aside class="kb-nav" id="kb-nav"></aside>
+            <article class="kb-doc" id="kb-doc"></article>
+          </div>
+        </div>
+        <div class="panel" data-panel="crm" id="p-crm"></div>
+        <div class="panel" data-panel="out" id="p-out"></div>
+        <div class="panel" data-panel="res" id="p-res"></div>
+      </div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="js/kb.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/workflow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
