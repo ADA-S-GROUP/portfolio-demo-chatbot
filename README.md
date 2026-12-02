@@ -18,13 +18,12 @@ python3 -m http.server 8080
 
 | Zone | Contenu |
 |---|---|
-| Gauche | Plateforme fictive + bulle du widget (look du widget officiel n8n, messages d'accueil statiques) |
-| Le cas | Besoin, contraintes, principe (mécanique ≠ métier), circuits, ce qui est simulé, limite V1 → cible |
+| Gauche | Site client fictif, flouté, + bulle du widget (look du widget officiel n8n, messages d'accueil statiques) |
 | Workflow | Schéma fidèle au workflow n8n, animé à chaque message, trace d'exécution, contexte mobilisé |
-| Connaissance | Prompt système, Comportement (10 sections), FAQ, Source, table experts, agent portier, backlog FAQ ; l'entrée utilisée est surlignée |
+| Connaissance | Prompt système, Comportement, FAQ, Source, table experts, agent « email », backlog FAQ ; l'entrée utilisée est surlignée |
 | CRM | 4 fiches fictives + un email inconnu, surlignées quand `get_investor` les lit |
-| Journal & sorties | Journal Sheets, tickets mail, Slack, backlog FAQ, notes |
-| Résultats | Chiffres réels août–novembre 2026, lecture des tickets, leçons, méthode |
+| Journal | Le Google Sheet conversation_log qui se remplit, avec quelques KPI |
+| Résultats | Le tableau de suivi réel (août–novembre 2026) |
 
 Barre du haut : **Identification** (email demandé = prod / session connectée = cible), **Vitesse**, **Scénarios** (messages pré-écrits), **Nouvelle session**, **Vue client / Coulisses**.
 

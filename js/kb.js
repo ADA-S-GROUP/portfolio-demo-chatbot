@@ -298,6 +298,15 @@ Texte de référence : « ${disclaimer} »` },
   const unknownEmail = 'jean.dupont@example.com';
 
   /* ---------------------------------------------------------------- */
+  const suivi = [
+    { k: 'Conversations', m: 'Sessions distinctes dans le journal', big: '47', r: 'conversations, 43 clients distincts' },
+    { k: 'Identification du client', m: "Fiche CRM retrouvée à partir de l'email", big: '46/47', r: 'clients retrouvés dans le CRM' },
+    { k: "Abandon après la demande d'email", m: 'Email donné, aucune question ensuite', big: '28 %', r: '13 sur 47' },
+    { k: 'Escalade au support', m: 'Ticket envoyé par mail', big: '47 %', r: '16 sur 34 conversations avec une question' },
+    { k: 'Motifs escaladés', m: 'Lecture des tickets', big: '', r: "Surtout des actions sur le compte : suppression, changement d'email, statut d'un virement, envoi de justificatif" },
+    { k: 'Satisfaction', m: "Note de 1 à 5 en fin d'échange", big: '5/5', r: 'peu de notes laissées, toutes à 5/5' },
+    { k: 'Questions sans réponse', m: "Backlog alimenté par l'agent", big: '', r: 'Captées, mais revue irrégulière côté métier' },
+  ];
   const metrics = {
     period: 'août à fin novembre 2026, tests internes exclus',
     tiles: [
@@ -317,5 +326,5 @@ Texte de référence : « ${disclaimer} »` },
     handled: ['KYC et justificatifs', 'Accès au DIS', 'Parcours de souscription', 'Cadre réglementaire', 'Opérations passées'],
   };
 
-  return { B, disclaimer, prompt, comportementIntro, comportement, faqIntro, faq, sourceIntro, source, experts, genericRdv, crm, unknownEmail, metrics };
+  return { B, suivi, disclaimer, prompt, comportementIntro, comportement, faqIntro, faq, sourceIntro, source, experts, genericRdv, crm, unknownEmail, metrics };
 })();

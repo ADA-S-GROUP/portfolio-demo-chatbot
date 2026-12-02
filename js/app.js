@@ -48,7 +48,7 @@
   const LOG = { rows: [], mails: [], slack: [], faq: [], ratings: [] };
   const USE = {}; // usages des entrées de connaissance : key -> [tours]
   let busy = false;
-  let curTab = 'cas';
+  let curTab = 'wf';
   let curDoc = 'comportement';
   let authIdx = 0;
 
@@ -149,67 +149,8 @@
         <select id="pf-acc-sel" aria-label="Compte connecté (démo)">${KB.crm.map((r, i) => `<option value="${i}" ${i === authIdx ? 'selected' : ''}>${esc(r.first + ' ' + r.last)}</option>`).join('')}</select></label>`;
       $('#pf-acc-sel').onchange = (e) => { authIdx = +e.target.value; newSession('auth'); toast(`Connecté en tant que <b>${esc(KB.crm[authIdx].first)}</b> : nouvelle session`); };
     } else {
-      el.innerHTML = `<span class="pf-acc anon" title="La plateforme tierce ne transmet pas l’identité de l’utilisateur au widget."><span class="pf-av">?</span>Mon compte</span>`;
+      el.innerHTML = '';
     }
-  }
-
-  /* ---------------------- onglet « Le cas » ------------------------ */
-  function renderCas() {
-    $('#p-cas').innerHTML = `
-    <div class="cas">
-      <div class="cas-hero">
-        <div class="eyebrow">Cas réel · anonymisé</div>
-        <h2>Un agent de premier niveau pour les clients d’une maison d’investissement non coté</h2>
-        <p class="lead">En production depuis juin 2026, suivi d’août à novembre. La marque, les sociétés, les personnes et la base de connaissance sont remplacées par des équivalents fictifs ; la logique, les documents et les circuits sont ceux de la production.</p>
-      </div>
-      <div class="cas-grid">
-        <div class="card"><div class="card-k">Le besoin</div><p>Des questions répétitives (vérification d’identité, DIS, parcours de souscription, fiscalité) et un support qui ne savait pas <b>qui</b> demandait quoi. Objectif : répondre en autonomie, orienter vers le bon conseiller, transmettre proprement le reste.</p></div>
-        <div class="card"><div class="card-k">Les contraintes</div><p>Plateforme d’un éditeur tiers, standardisée, avec une zone de code ouverte mais <b>sans accès à l’identité</b> de l’utilisateur connecté. Choix du widget officiel n8n plutôt qu’un code maison, pour que la tech de l’éditeur puisse le valider.</p></div>
-        <div class="card"><div class="card-k">Le principe</div><p><b>Séparer la mécanique et le métier.</b> Le prompt système ne contient aucune règle métier : il pose l’ordre d’autorité et des garde-fous. Le métier vit dans des Google Docs et une table, que l’équipe modifie sans toucher au workflow.</p><button class="link" data-goto="kb:prompt">Voir les documents →</button></div>
-        <div class="card"><div class="card-k">Les circuits</div><ul class="tight">
-          <li><b>Identification</b> : email, puis lecture de la fiche CRM.</li>
-          <li><b>Escalade</b> : mail au support, client en reply-to, un ticket par session.</li>
-          <li><b>Signaux de vente, questions sans réponse</b> : Slack et backlog FAQ.</li>
-          <li><b>Note de fin</b> et <b>journal</b> de chaque question et réponse.</li></ul>
-          <button class="link" data-goto="wf">Voir le workflow →</button></div>
-      </div>
-
-      <div class="cas-row">
-        <div class="card how">
-          <div class="card-k">Comment lire la démo</div>
-          <ol class="steps">
-            <li><b>Ouvrez la bulle</b> en bas à droite de la plateforme : les messages d’accueil sont statiques (statut IA, risque, demande d’email).</li>
-            <li><b>Écrivez</b>, ou piochez dans <b>Scénarios</b> : le workflow s’anime et la connaissance utilisée s’allume.</li>
-            <li><b>Regardez les sorties</b> : fiche CRM lue, ticket mail, message Slack, backlog FAQ, journal.</li>
-          </ol>
-          <div class="btn-row"><button class="btn btn-gold" id="cas-start">Ouvrir le widget</button><button class="btn" data-goto="crm">Comptes de démo</button></div>
-        </div>
-        <div class="card sim">
-          <div class="card-k">Ce qui est simulé</div>
-          <p><b>Le moteur de réponse.</b> En production, un agent LLM (Claude, orchestré dans n8n) lit les documents et rédige. Ici, un moteur à règles rejoue la même logique de décision (ordre d’autorité, refus, outils) pour que la démo soit fiable et rejouable.</p>
-          <p><b>Les données</b> de la plateforme et du CRM sont fictives. Les chiffres de l’onglet <button class="link inl" data-goto="res">Résultats</button> sont les chiffres réels mesurés.</p>
-        </div>
-      </div>
-
-      <div class="card limit">
-        <div class="limit-grid">
-          <div>
-            <div class="card-k">Limite connue de la V1 → la cible</div>
-            <p>En V1, l’identification est <b>déclarative</b> : le bot fait confiance à l’email saisi. Quelqu’un qui connaît l’email d’un membre pourrait obtenir des éléments de son dossier (expert, statut, souscriptions). C’était le prix de la contrainte plateforme.</p>
-            <p>Avec du code sur mesure, l’identité vient de la <b>session connectée</b> (jeton signé, vérifié côté serveur). Le widget n’apparaît qu’aux membres connectés, l’étape email disparaît (et avec elle 28 % d’abandon), et l’usurpation n’est plus possible.</p>
-          </div>
-          <div class="limit-cta">
-            <div class="mini-compare">
-              <div><span class="chip warn">V1 en production</span><p>Email saisi dans le chat → regex → CRM</p></div>
-              <div><span class="chip ok">Cible</span><p>Session plateforme → identité vérifiée → CRM</p></div>
-            </div>
-            <button class="btn" id="cas-auth">Basculer en mode cible</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-    $('#cas-start').onclick = () => openWidget(true);
-    $('#cas-auth').onclick = () => setMode(S.mode === 'auth' ? 'email' : 'auth');
   }
 
   /* --------------------- onglet « Connaissance » ------------------- */
@@ -219,7 +160,7 @@
     { id: 'faq', t: 'FAQ', s: 'Google Doc · injecté dans <faq>', who: 'Réponses validées, une par question.' },
     { id: 'source', t: 'Source', s: 'Google Doc · injecté dans <source>', who: 'Les faits sur la société et la plateforme.' },
     { id: 'experts', t: 'Table experts', s: 'Google Sheet · injecté dans <experts>', who: 'Données de routage, pas des consignes.' },
-    { id: 'gate', t: 'Agent portier', s: 'Consignes du petit agent', who: 'Tant qu’il n’y a pas d’email, il ne fait que le demander.' },
+    { id: 'gate', t: 'Agent « email »', s: 'Consignes du petit agent', who: 'Tant qu’il n’y a pas d’email, il ne fait que le demander.' },
     { id: 'backlog', t: 'Backlog FAQ', s: 'Google Doc · écrit par l’agent', who: 'Jamais relu par l’agent : il attend une validation humaine.' },
   ];
 
@@ -337,36 +278,22 @@
   /* ---------------------- Journal & sorties ------------------------ */
   function renderOut() {
     const rows = LOG.rows.slice().reverse();
+    const sessions = new Set(LOG.rows.map((r) => r.session)).size;
+    const q = LOG.rows.filter((r) => r.type === 'question').length;
     $('#p-out').innerHTML = `
-      <div class="sec-h"><div><h2>Journal & sorties</h2><p class="muted">Tout ce que l’agent écrit hors du chat. C’est ce journal qui a permis de mesurer les résultats.</p></div>
+      <div class="sec-h"><div><h2>Journal <span class="muted">· Google Sheet conversation_log</span></h2><p class="muted">Chaque question et chaque réponse sont écrites ici. C’est ce journal qui a permis de mesurer les résultats.</p></div>
         <button class="btn sm" id="clear-logs">Vider</button></div>
       <div class="out-counters">
-        <div><b>${LOG.rows.length}</b><span>lignes de journal</span></div>
-        <div><b>${LOG.mails.length}</b><span>tickets support</span></div>
-        <div><b>${LOG.slack.length}</b><span>messages Slack</span></div>
-        <div><b>${LOG.faq.length}</b><span>questions captées</span></div>
-        <div><b>${LOG.ratings.length}</b><span>notes</span></div>
+        <div><b>${sessions}</b><span>conversations</span></div>
+        <div><b>${q}</b><span>questions</span></div>
+        <div><b>${LOG.rows.length - q}</b><span>réponses</span></div>
+        <div><b>${LOG.mails.length}</b><span>escalades au support</span></div>
+        <div><b>${LOG.ratings.length ? (LOG.ratings.reduce((a, r) => a + r.rating, 0) / LOG.ratings.length).toFixed(1).replace('.', ',') + '/5' : '—'}</b><span>note moyenne</span></div>
       </div>
       <div class="card">
-        <div class="card-h"><b>Journal des échanges</b><span class="muted">Google Sheet · conversation_log</span></div>
-        <div class="tbl-wrap log-tbl"><table><thead><tr><th>timestamp</th><th>type</th><th>query</th><th>session_id</th><th>user_email</th></tr></thead><tbody>
-        ${rows.length ? rows.map((r) => `<tr class="${r.fresh ? 'fresh' : ''}"><td class="mono">${r.ts}</td><td><span class="chip ${r.type === 'question' ? '' : 'gold'}">${r.type}</span></td><td>${esc(short(r.query, 120))}</td><td class="mono">${r.session.slice(0, 8)}</td><td class="mono">${esc(r.email || '')}</td></tr>`).join('') : `<tr><td colspan="5" class="muted">Aucune ligne. Le journal commence à l’identification : les échanges avec l’agent portier, avant l’email, ne sont pas journalisés.</td></tr>`}
+        <div class="tbl-wrap log-tbl"><table><thead><tr><th>timestamp</th><th>query</th><th>type</th><th>session_id</th><th>user_email</th></tr></thead><tbody>
+        ${rows.length ? rows.map((r) => `<tr class="${r.fresh ? 'fresh' : ''}"><td class="mono">${r.ts}</td><td>${esc(short(r.query, 140))}</td><td><span class="chip ${r.type === 'question' ? '' : 'gold'}">${r.type}</span></td><td class="mono">${r.session.slice(0, 8)}</td><td class="mono">${esc(r.email || '')}</td></tr>`).join('') : `<tr><td colspan="5" class="muted">Aucune ligne. Le journal commence à l’identification : les échanges d’avant l’email ne sont pas journalisés.</td></tr>`}
         </tbody></table></div>
-        <p class="muted small">Les réponses sont journalisées sans email, les questions avec : c’est le schéma de la production. « Email donné, aucune question ensuite » = une seule ligne question dans la session → c’est ainsi qu’on compte les 28 % d’abandon.</p>
-      </div>
-      <div class="out-grid">
-        <div class="card"><div class="card-h"><b>Tickets support</b><span class="muted">Gmail · escalate_to_human</span></div>
-          ${LOG.mails.length ? LOG.mails.slice().reverse().map((m) => `<div class="mail"><div class="mail-h"><div><span>À</span>${esc(m.to)}</div><div><span>Cc</span>${esc(m.cc)}</div><div><span>Répondre à</span>${esc(m.replyTo)}</div><div><span>Objet</span><b>${esc(m.subject)}</b></div></div><pre class="mail-b">${esc(m.body)}</pre></div>`).join('') : '<p class="muted">Aucun ticket. Scénario « Escalade au support » : l’agent propose de transmettre, puis envoie le mail une fois l’accord donné. Le client est en reply-to : le support lui répond directement, et l’objet porte l’identifiant de session (un ticket par conversation).</p>'}
-        </div>
-        <div class="card"><div class="card-h"><b>Slack</b><span class="muted">notify_slack · notify_faq_backlog</span></div>
-          ${LOG.slack.length ? LOG.slack.slice().reverse().map((s) => `<div class="slack"><div class="slack-h"><span class="slack-av">✦</span><b>Assistant ${B.short}</b><span class="muted small">${s.ts}</span><span class="chip">${esc(s.channel)}</span></div><div class="slack-b">${esc(s.text).replace(/\n/g, '<br>').replace(/@([A-ZÉ][\wé]+ [A-ZÉ][\wé]+)/g, '<span class="mention">@$1</span>')}</div></div>`).join('') : '<p class="muted">Aucun message. Slack est réservé aux signaux de vente (montant, opération, échéance, demande de RDV…) et au backlog FAQ ; les demandes clients passent par mail.</p>'}
-        </div>
-        <div class="card"><div class="card-h"><b>Backlog FAQ</b><span class="muted">Google Doc · add_faq_question</span></div>
-          ${LOG.faq.length ? LOG.faq.slice().reverse().map((f) => `<div class="bk"><b>${esc(f.q)}</b><div class="muted small">${esc(f.theme)} · ${f.ts} · à valider</div></div>`).join('') : '<p class="muted">Vide. Quatre conditions pour capter une question : dans le périmètre, pas un refus, généralisable, pas déjà couverte. Deux captations maximum par conversation.</p>'}
-        </div>
-        <div class="card"><div class="card-h"><b>Notes de fin</b><span class="muted">Sheets · conversation_rating</span></div>
-          ${LOG.ratings.length ? `<div class="tbl-wrap"><table><thead><tr><th>timestamp</th><th>note</th><th>feedback</th><th>session</th></tr></thead><tbody>${LOG.ratings.slice().reverse().map((r) => `<tr><td class="mono">${r.ts}</td><td><b>${r.rating}/5</b></td><td>${esc(r.feedback || '—')}</td><td class="mono">${r.session.slice(0, 8)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucune note. Dites « Merci, c’est tout » : l’agent demande une note de 1 à 5 et l’enregistre.</p>'}
-        </div>
       </div>`;
     $('#clear-logs').onclick = () => { LOG.rows = []; LOG.mails = []; LOG.slack = []; LOG.faq = []; LOG.ratings = []; renderOut(); renderKBNav(); };
     LOG.rows.forEach((r) => (r.fresh = false));
@@ -374,43 +301,9 @@
 
   /* --------------------------- Résultats --------------------------- */
   function renderRes() {
-    const M = KB.metrics; const max = M.funnel[0].v;
     $('#p-res').innerHTML = `
-    <div class="res">
-      <div class="sec-h"><div><h2>Résultats mesurés <span class="muted">· chiffres réels</span></h2><p class="muted">Période : ${M.period}. Mesurés à partir du journal, des tickets et des notes.</p></div></div>
-      <div class="tiles">${M.tiles.map((t) => `<div class="tile"><b>${t.v}</b><span>${t.l}</span><em>${t.s}</em></div>`).join('')}</div>
-      <div class="res-grid">
-        <div class="card"><div class="card-h"><b>Ce que deviennent les conversations</b></div>
-          <div class="funnel">${M.funnel.map((f, i) => `<div class="fn ${i >= 2 ? 'sub' : ''} ${i === 3 ? 'esc' : ''}"><div class="fn-l">${esc(f.l)}</div><div class="fn-bar"><i style="width:${(f.v / max) * 100}%"></i><b>${f.v}</b></div></div>`).join('')}</div>
-          <p class="muted small">13 conversations sur 47 s’arrêtent juste après l’email : c’est le coût de l’identification déclarative.</p>
-        </div>
-        <div class="card"><div class="card-h"><b>Lecture des tickets</b></div>
-          <div class="two-lists">
-            <div><div class="card-k">Escaladé au support</div><ul class="tight">${M.escalated.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-            <div><div class="card-k">Traité par le bot</div><ul class="tight">${M.handled.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-          </div>
-          <div class="callout">Ce qui s’escalade, ce sont surtout des <b>actions sur le compte</b>, pas des questions d’information. Une partie du volume support venait du <b>parcours et du produit</b> (statut de paiement invisible, envoi de justificatif, suppression de compte impossible en autonomie), pas d’un manque d’IA.</div>
-        </div>
-      </div>
-      <div class="res-grid">
-        <div class="card"><div class="card-h"><b>Ce qui a coincé, et ce qu’on a fait</b></div>
-          <ol class="lessons">
-            <li><b>Savoir qui parle.</b> La plateforme ne donnait pas l’identité : le bot demande l’email et rien ne se passe sans lui. Bénéfice : lecture du CRM, réponse personnalisée, bon conseiller. Coût : 28 % d’abandon.</li>
-            <li><b>Le circuit quand le bot ne sait pas.</b> Mail au support avec le client en reply-to, un ticket par conversation. Slack réservé aux signaux de vente et au backlog FAQ.</li>
-            <li><b>L’intégration du widget.</b> Documentation CSS incomplète, zone de code contrainte : variables injectées après le chargement du CSS, classes ciblées là où il n’y a pas de variable.</li>
-            <li><b>La gestion de la connaissance, le plus dur.</b> Le backlog se remplissait, personne n’avait de créneau pour valider. La FAQ a vieilli. Leçon : un responsable de la connaissance nommé côté métier avant le lancement, avec une revue fixe.</li>
-          </ol>
-        </div>
-        <div class="card"><div class="card-h"><b>La méthode, réutilisable</b></div>
-          <div class="check">
-            <div><div class="card-k">Cadrage</div><ul class="tight"><li>Motifs de contact réels : information vs action vs défaut du parcours</li><li>Périmètre, interlocuteurs, circuit d’escalade</li><li>Ce que la plateforme transmet (identité ? code ?)</li><li>Responsable de la connaissance et créneau de revue</li></ul></div>
-            <div><div class="card-k">Contenus</div><ul class="tight"><li>Prompt système : mécanique, ordre d’autorité, garde-fous</li><li>Comportement, FAQ, Source, table de routage</li></ul></div>
-            <div><div class="card-k">Tests</div><ul class="tight"><li>Par thème de FAQ, hors FAQ, contournements, demandes interdites</li><li>Utilisateur inconnu, email mal tapé, outil en panne</li><li>Rendu sur la vraie plateforme</li></ul></div>
-            <div><div class="card-k">Lancement & suivi</div><ul class="tight"><li>Petit volume, relecture quotidienne des logs</li><li>Escalade, motifs, abandon, notes, questions captées</li><li>Revue régulière du backlog FAQ</li></ul></div>
-          </div>
-        </div>
-      </div>
-    </div>`;
+      <div class="sec-h"><div><h2>Tableau de suivi <span class="muted">· chiffres réels</span></h2><p class="muted">Août à novembre 2026, tests internes exclus.</p></div></div>
+      <div class="suivi">${KB.suivi.map((x) => `<div class="suivi-row"><h3>${esc(x.k)}</h3><div class="m">${esc(x.m)}</div><div class="r">${x.big ? `<b>${esc(x.big)}</b>` : ''}${esc(x.r)}</div></div>`).join('')}</div>`;
   }
 
   /* --------------------------- scénarios --------------------------- */
@@ -535,7 +428,7 @@
     $('#ctx-intent').textContent = d.intent || '—';
     const uniq = []; const seen = new Set();
     d.kb.forEach((k) => { const key = k.doc + ':' + k.id; if (!seen.has(key)) { seen.add(key); uniq.push(k); } });
-    const docName = { comportement: 'Comportement', faq: 'FAQ', source: 'Source', prompt: 'Prompt système', experts: 'Table experts', gate: 'Agent portier' };
+    const docName = { comportement: 'Comportement', faq: 'FAQ', source: 'Source', prompt: 'Prompt système', experts: 'Table experts', gate: 'Agent « email »' };
     const snippet = (k) => {
       if (k.doc === 'faq') { const f = KB.faq.find((x) => x.id === k.id); return f ? f.a : ''; }
       if (k.doc === 'source') { const s = KB.source.find((x) => x.id === k.id); return s ? s.body.replace(/[*|`#]/g, '').slice(0, 160) + '…' : ''; }
@@ -560,7 +453,7 @@
     t0 = performance.now();
     traceEl = $('#trace'); traceEl.innerHTML = '';
     $('#trace-title').textContent = `Exécution n°${S.turn}`; $('#trace-meta').textContent = 'en cours…';
-    if (curTab === 'cas' || curTab === 'res') showTab('wf');
+    if (curTab === 'res') showTab('wf');
     renderSess();
     WF.reset();
     const ty = typing();
@@ -581,14 +474,14 @@
     }
     WF.settle('journal', 'extract'); WF.flow('extract', 'cond');
     const yes = d.branch !== 'gate';
-    await step('cond', 300, yes ? 'Condition vraie → branche <b>Oui</b> : chargement du contexte' : 'Condition fausse → branche <b>Non</b> : agent portier', yes ? 'Oui' : 'Non');
+    await step('cond', 300, yes ? 'Condition vraie → branche <b>Oui</b> : chargement du contexte' : 'Condition fausse → branche <b>Non</b> : agent « email »', yes ? 'Oui' : 'Non');
     WF.settle('extract', 'cond');
 
     if (!yes) {
       WF.flow('cond', 'portier');
       WF.run('portier'); WF.setPill('portier', 'rédige…');
       await sleep(850);
-      tr('Agent portier (modèle léger, sans outils) : pas de réponse de fond, demande l’email' + (d.state.pendingQuestion ? ' · question mise de côté pour plus tard' : ''), '', 'Agent portier');
+      tr('Petit agent (modèle léger, sans outils) : pas de réponse de fond, il réclame l’email' + (d.state.pendingQuestion ? ' · question mise de côté pour plus tard' : ''), '', 'Agent « email »');
       WF.settle('cond', 'portier'); WF.flow('portier', 'reply'); WF.run('reply');
       ty.remove();
       const bub = addMsg('bot', '');
@@ -672,12 +565,11 @@
     WF.setMode(m);
     newSession(m);
     renderScen();
-    const btn = $('#cas-auth'); if (btn) btn.textContent = m === 'auth' ? 'Revenir au mode production' : 'Basculer en mode cible';
     toast(m === 'auth' ? '<b>Mode cible</b> : l’identité vient de la session connectée, plus de demande d’email.' : '<b>Mode production</b> : le widget demande l’email avant toute réponse.');
   }
 
   function init() {
-    renderCas(); renderRes(); renderOut(); renderScen();
+    renderRes(); renderOut(); renderScen();
     WF.render($('#wf-canvas'));
     renderKBNav(); showDoc('comportement');
     newSession('email');

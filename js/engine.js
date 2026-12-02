@@ -387,7 +387,7 @@ L'assistant ${B.short}`;
   /* -------------------------- portier ------------------------------ */
   function gate(raw, S, out) {
     out.branch = 'gate'; out.intent = "Pas d'email : demande en boucle";
-    out.kb.push({ doc: 'gate', id: 'gate', label: 'Agent portier · consignes dédiées' });
+    out.kb.push({ doc: 'gate', id: 'gate', label: 'Agent « email » · consignes dédiées' });
     const t = N(raw);
     const loops = (S.gateLoops || 0) + 1; out.state.gateLoops = loops;
     if (raw.includes('@')) {

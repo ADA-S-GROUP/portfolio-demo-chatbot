@@ -16,10 +16,10 @@ window.WF = (() => {
     { id: 'comp', x: 316, y: 142, w: 136, h: 58, icon: '▤', kind: 'doc', t: 'Comportement', s: 'Google Doc' },
     { id: 'faq', x: 466, y: 142, w: 136, h: 58, icon: '▤', kind: 'doc', t: 'FAQ', s: 'Google Doc' },
     { id: 'source', x: 616, y: 142, w: 136, h: 58, icon: '▤', kind: 'doc', t: 'Source', s: 'Google Doc' },
-    { id: 'portier', x: 784, y: 142, w: 160, h: 74, icon: '✦', kind: 'agent2', t: 'Agent portier', s: 'Modèle léger · demande l’email', auth: { t: 'Accès refusé', s: 'Widget masqué si déconnecté' } },
+    { id: 'portier', x: 784, y: 142, w: 160, h: 74, icon: '✦', kind: 'agent2', t: 'Agent « email »', s: 'Modèle léger · réclame l’email', auth: { t: 'Accès refusé', s: 'Widget masqué si déconnecté' } },
     // rangée 3
     { id: 'merge', x: 284, y: 250, w: 200, h: 52, icon: '⇉', kind: 'merge', t: 'Fusion du contexte', s: '4 documents + email' },
-    { id: 'reply', x: 784, y: 252, w: 160, h: 58, icon: '◀', kind: 'reply', t: 'Réponse streamée', s: 'Vers le widget' },
+    { id: 'reply', x: 784, y: 272, w: 160, h: 58, icon: '◀', kind: 'reply', t: 'Réponse streamée', s: 'Vers le widget' },
     // rangée 4 : agent principal
     { id: 'memory', x: 16, y: 344, w: 186, h: 58, icon: '⟲', kind: 'memory', t: 'Mémoire de session', s: '3 derniers échanges' },
     { id: 'agent', x: 254, y: 330, w: 260, h: 90, icon: '✦', kind: 'agent', t: 'Agent principal', s: 'Modèle intermédiaire · outils' },
@@ -83,7 +83,7 @@ window.WF = (() => {
     // zones
     const zone = (x, y, w, h, label, cls) => { const g = el('g', { class: 'wf-zone ' + (cls || '') }, svg); el('rect', { x, y, width: w, height: h, rx: 14 }, g); const tx = el('text', { x: x + 12, y: y + 16 }, g); tx.textContent = label; return g; };
     zone(6, 116, 756, 210, 'Branche « identifié » : chargement du contexte, à chaque message', 'z-yes');
-    const zNo = zone(772, 116, 182, 212, 'Branche « pas d’email »', 'z-no'); zNoLabel = zNo.querySelector('text');
+    const zNo = zone(772, 116, 182, 136, 'Branche « pas d’email »', 'z-no'); zNoLabel = zNo.querySelector('text');
     zone(6, 448, 948, 118, 'Outils appelables par l’agent principal', 'z-tools');
 
     const gE = el('g', { class: 'wf-edges' }, svg);

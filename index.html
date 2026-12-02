@@ -50,12 +50,12 @@
   <main class="stage">
     <!-- ===================== PLATEFORME FICTIVE ===================== -->
     <section class="platform" aria-label="Plateforme fictive">
-      <div class="pf-tag">Plateforme fictive · éditeur tiers, zone de code ouverte pour le widget</div>
-      <div class="pf-scroll">
+      <div class="pf-tag">Site client (fictif, flouté) · seul le widget compte</div>
+      <div class="pf-user" id="pf-user"></div>
+      <div class="pf-scroll" aria-hidden="true">
         <nav class="pf-nav">
           <div class="pf-logo">VAUCLAIR<span>PARTNERS</span></div>
           <div class="pf-links"><a class="on">Opérations</a><a>Portefeuille</a><a>Documents</a><a>Ressources</a></div>
-          <div class="pf-user" id="pf-user"></div>
         </nav>
 
         <div class="pf-hero">
@@ -134,16 +134,14 @@
     <section class="backstage" aria-label="Coulisses de l'agent">
       <div class="sess" id="sess"></div>
       <nav class="tabs" role="tablist">
-        <button class="tab on" data-tab="cas" role="tab">Le cas</button>
-        <button class="tab" data-tab="wf" role="tab">Workflow <i class="dot" hidden></i></button>
+        <button class="tab on" data-tab="wf" role="tab">Workflow <i class="dot" hidden></i></button>
         <button class="tab" data-tab="kb" role="tab">Connaissance <i class="dot" hidden></i></button>
         <button class="tab" data-tab="crm" role="tab">CRM <i class="dot" hidden></i></button>
-        <button class="tab" data-tab="out" role="tab">Journal & sorties <i class="dot" hidden></i></button>
+        <button class="tab" data-tab="out" role="tab">Journal <i class="dot" hidden></i></button>
         <button class="tab" data-tab="res" role="tab">Résultats</button>
       </nav>
       <div class="panels">
-        <div class="panel on" data-panel="cas" id="p-cas"></div>
-        <div class="panel" data-panel="wf" id="p-wf">
+        <div class="panel on" data-panel="wf" id="p-wf">
           <div class="wf-wrap">
             <div class="wf-head">
               <div><b>Workflow de l’agent</b> <span class="muted">reproduit fidèlement l’orchestration en production (n8n), simplifiée</span></div>
